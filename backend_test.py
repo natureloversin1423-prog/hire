@@ -63,26 +63,87 @@ class IntelliSelectAPITester:
             return False, {}
 
     def create_sample_pdf(self):
-        """Create a simple PDF-like content for testing"""
-        # Create a simple text file that mimics resume content
-        resume_content = """
-        John Doe
-        Software Engineer
-        
-        Experience:
-        - 5 years of Python development
-        - React and Node.js experience
-        - Machine Learning projects
-        
-        Education:
-        - Bachelor's in Computer Science
-        
-        Skills:
-        - Python, JavaScript, React, Node.js
-        - Machine Learning, Data Science
-        - MongoDB, PostgreSQL
-        """
-        return io.BytesIO(resume_content.encode('utf-8'))
+        """Create a simple PDF for testing"""
+        try:
+            from reportlab.pdfgen import canvas
+            from reportlab.lib.pagesizes import letter
+            
+            buffer = io.BytesIO()
+            p = canvas.Canvas(buffer, pagesize=letter)
+            
+            # Add content to PDF
+            p.drawString(100, 750, "John Doe")
+            p.drawString(100, 730, "Software Engineer")
+            p.drawString(100, 700, "Experience:")
+            p.drawString(120, 680, "- 5 years of Python development")
+            p.drawString(120, 660, "- React and Node.js experience")
+            p.drawString(120, 640, "- Machine Learning projects")
+            p.drawString(100, 610, "Education:")
+            p.drawString(120, 590, "- Bachelor's in Computer Science")
+            p.drawString(100, 560, "Skills:")
+            p.drawString(120, 540, "- Python, JavaScript, React, Node.js")
+            p.drawString(120, 520, "- Machine Learning, Data Science")
+            
+            p.save()
+            buffer.seek(0)
+            return buffer
+        except ImportError:
+            # Fallback: create a minimal PDF manually
+            # This is a very basic PDF structure
+            pdf_content = """%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+>>
+endobj
+
+4 0 obj
+<<
+/Length 44
+>>
+stream
+BT
+/F1 12 Tf
+100 700 Td
+(John Doe Resume) Tj
+ET
+endstream
+endobj
+
+xref
+0 5
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000206 00000 n 
+trailer
+<<
+/Size 5
+/Root 1 0 R
+>>
+startxref
+300
+%%EOF"""
+            return io.BytesIO(pdf_content.encode('utf-8'))
 
     def test_root_endpoint(self):
         """Test root API endpoint"""
