@@ -169,7 +169,7 @@ startxref
         }
         
         files = {
-            'resume': ('resume.txt', resume_file, 'text/plain')
+            'resume': ('resume.pdf', resume_file, 'application/pdf')
         }
         
         success, response = self.run_test(
